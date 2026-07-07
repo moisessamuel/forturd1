@@ -563,7 +563,7 @@ export function UnifiedPurchaseSection({ sorteoSlug, precioDop, precioUsd }: Uni
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3">
                 <div>
                   <label className="mb-1.5 block text-sm font-semibold text-primary">Email <span className="text-xs font-normal text-muted-foreground">(opcional)</span></label>
                   <Input
@@ -571,15 +571,6 @@ export function UnifiedPurchaseSection({ sorteoSlug, precioDop, precioUsd }: Uni
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="correo@email.com"
-                    className="h-10 bg-input text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-primary">Referido <span className="text-xs font-normal text-muted-foreground">(opcional)</span></label>
-                  <Input
-                    value={referralCode}
-                    onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-                    placeholder="CÓDIGO"
                     className="h-10 bg-input text-sm"
                   />
                 </div>
