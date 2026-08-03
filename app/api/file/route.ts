@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from 'next/server'
-import { createClient } from '@/lib/supabase/server'
+import { createAdminClient } from '@/lib/supabase/admin'
+
+const BUCKET = 'payment-proofs'
 
 export async function GET(request: NextRequest) {
   try {
@@ -9,28 +11,29 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Missing filepath' }, { status: 400 })
     }
 
-    const supabase = await createClient()
+    console.log('[file] Requested filepath:', filepath)
 
-    // Download file from Supabase Storage
+    const supabase = createAdminClient()
+
+    // If the stored value is already a full signed URL, redirect to it
+    if (filepath.startsWith('http')) {
+      return NextResponse.redirect(filepath)
+    }
+
+    // Generate a fresh signed URL (1 hour)
     const { data, error } = await supabase.storage
-      .from('payment-proofs')
-      .download(filepath)
+      .from(BUCKET)
+      .createSignedUrl(filepath, 60 * 60)
 
     if (error || !data) {
-      console.error('[v0] Download error:', error)
+      console.error('[file] Error creating signed URL:', error?.message)
       return new NextResponse('Not found', { status: 404 })
     }
 
-    // Return file with proper headers
-    return new NextResponse(data, {
-      headers: {
-        'Content-Type': data.type || 'application/octet-stream',
-        'Content-Disposition': `inline; filename="${filepath}"`,
-        'Cache-Control': 'public, max-age=3600',
-      },
-    })
-  } catch (error) {
-    console.error('[v0] Error serving file:', error)
+    console.log('[file] Redirecting to signed URL for:', filepath)
+    return NextResponse.redirect(data.signedUrl)
+  } catch (err) {
+    console.error('[file] Unexpected error:', err)
     return NextResponse.json({ error: 'Failed to serve file' }, { status: 500 })
   }
 }
