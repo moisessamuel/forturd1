@@ -209,7 +209,8 @@ export function PurchaseFlow({ initialQuantity, referralCode, onClose }: Purchas
         throw new Error(data.error || 'Error al subir archivo')
       }
 
-      setFormData((prev) => ({ ...prev, comprobante: file, comprobanteUrl: data.url }))
+      // Store the storage path (not the signed URL) so admin can always generate a fresh URL
+      setFormData((prev) => ({ ...prev, comprobante: file, comprobanteUrl: data.path || data.url }))
       toast.success('Comprobante subido correctamente')
       setShowImageMenu(false)
     } catch (err) {

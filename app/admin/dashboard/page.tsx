@@ -47,6 +47,7 @@ import {
 } from '@/components/ui/dialog'
 import { toast } from 'sonner'
 import type { Referido, Config, PurchaseGroup, FlattenedTicket } from '@/lib/types'
+import { ComprobanteModal } from '@/components/comprobante-modal'
 import Image from 'next/image'
 
 interface AdminStats {
@@ -1433,40 +1434,7 @@ export default function AdminDashboard() {
                             <TableCell className="text-xs">{formatDate(ticket.fecha_compra)}</TableCell>
                             <TableCell>
                               {ticket.comprobante_url && (
-                                <Dialog>
-                                  <DialogTrigger asChild>
-                                    <Button variant="ghost" size="sm">
-                                      <Eye className="h-4 w-4" />
-                                    </Button>
-                                  </DialogTrigger>
-                                  <DialogContent className="max-w-2xl">
-                                    <DialogHeader>
-                                      <DialogTitle>Comprobante de Pago</DialogTitle>
-                                    </DialogHeader>
-                                    <div className="relative w-full overflow-hidden rounded-lg">
-                                      <img
-                                        src={`/api/file?pathname=${encodeURIComponent(ticket.comprobante_url)}`}
-                                        alt="Comprobante de pago"
-                                        className="w-full rounded-lg object-contain"
-                                        style={{ maxHeight: '70vh' }}
-                                        onError={(e) => {
-                                          const target = e.currentTarget
-                                          if (!target.src.includes('fallback')) {
-                                            target.src = ticket.comprobante_url + '?fallback=1'
-                                          }
-                                        }}
-                                      />
-                                      <a
-                                        href={`/api/file?pathname=${encodeURIComponent(ticket.comprobante_url)}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="mt-2 block text-center text-sm text-blue-400 hover:underline"
-                                      >
-                                        Abrir en pantalla completa
-                                      </a>
-                                    </div>
-                                  </DialogContent>
-                                </Dialog>
+                                <ComprobanteModal comprobanteUrl={ticket.comprobante_url} />
                               )}
                             </TableCell>
                             <TableCell>
@@ -1548,40 +1516,7 @@ export default function AdminDashboard() {
                           <TableCell className="text-xs">{formatDate(pg.created_at)}</TableCell>
                           <TableCell>
                             {pg.comprobante_url && (
-                              <Dialog>
-                                <DialogTrigger asChild>
-                                  <Button variant="ghost" size="sm">
-                                    <Eye className="h-4 w-4" />
-                                  </Button>
-                                </DialogTrigger>
-                                <DialogContent className="max-w-2xl">
-                                  <DialogHeader>
-                                    <DialogTitle>Comprobante de Pago</DialogTitle>
-                                  </DialogHeader>
-                                  <div className="relative w-full overflow-hidden rounded-lg">
-                                    <img
-                                      src={`/api/file?pathname=${encodeURIComponent(pg.comprobante_url)}`}
-                                      alt="Comprobante de pago"
-                                      className="w-full rounded-lg object-contain"
-                                      style={{ maxHeight: '70vh' }}
-                                      onError={(e) => {
-                                        const target = e.currentTarget
-                                        if (!target.src.includes('fallback')) {
-                                          target.src = pg.comprobante_url + '?fallback=1'
-                                        }
-                                      }}
-                                    />
-                                    <a
-                                      href={`/api/file?pathname=${encodeURIComponent(pg.comprobante_url)}`}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="mt-2 block text-center text-sm text-blue-400 hover:underline"
-                                    >
-                                      Abrir en pantalla completa
-                                    </a>
-                                  </div>
-                                </DialogContent>
-                              </Dialog>
+                              <ComprobanteModal comprobanteUrl={pg.comprobante_url} />
                             )}
                           </TableCell>
                           <TableCell>
